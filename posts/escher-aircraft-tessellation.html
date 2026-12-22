@@ -224,18 +224,9 @@
             A shorter crop of the same pattern, where the gold aircraft's colour has been animated.
           </figcaption>
         </figure>
-
         <p>
-          The CSS below uses a <code>@keyframes</code> rule to define an animation called <code>gold-intensity</code>. It alternates between two brightness levels, and the <code>pulsing-gold</code> class applies that animation to the gold aircraft. The CSS defines a class, exactly the same as if that class was applied to a HTML element, rather than an SVG element.</p>
-
-        <pre class="animation-source"><code class="language-css">.pulsing-gold {
-  animation: gold-intensity 2s ease-in-out infinite alternate;
-}
-
-@keyframes gold-intensity {
-  from { filter: brightness(0.75); }
-  to { filter: brightness(1.1); }
-}</code></pre>
+          And of course we can add some user interaction by sprinkling on a little JavaScript, in this example in order to adjust the colours of the aircraft.
+        </P>
         <figure>
           <svg xmlns="http://www.w3.org/2000/svg" role="img"
             aria-label="Cropped aircraft tessellation with adjustable colours"
@@ -249,10 +240,15 @@
           </svg>
           <figcaption>
             <label for="aircraft-hue">Rotate the aircraft colours</label>
-            <input id="aircraft-hue" class="aircraft-slider" type="range" min="0" max="360" value="0"
-              aria-valuetext="0 degrees">
+            <input id="aircraft-hue" class="aircraft-slider" type="range" min="0" max="360" value="180"
+              aria-valuetext="180 degrees">
           </figcaption>
         </figure>
+
+        <p>
+          And finally, we can add a zoom slider to explore the tessellation in more detail. The slider uses JavaScript to adjust the SVG viewBox, and the pattern is also adjusted so that it fills the whole viewBox.
+        </p>
+
         <figure>
           <svg id="aircraft-zoom-image" xmlns="http://www.w3.org/2000/svg" role="img"
             aria-label="Repeating aircraft tessellation that fills the view as you zoom"
